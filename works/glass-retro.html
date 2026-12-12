@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>今晚的玻璃与复古 · 作品档案</title>
-<meta name="description" content="Tonight the Glass Retro —— 复古视觉与数字交互装置。一间夜里的展厅，四个人，一块5.4厘米的玻璃。作品成品 / 设计过程 / 200字总结。">
+<title>今晚玻璃还在，但信任碎了 · 作品档案</title>
+<meta name="description" content="Tonight the Glass Retro —— 复古视觉与数字交互叙事网页。作品成品 / 设计过程 / 作品总结。">
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -82,13 +82,13 @@ footer a{color:var(--gold);text-decoration:none}
 
 <nav>
   <a class="back" href="../index.html">← 返回 · 算法时代的人类镜像</a>
-  <span class="crumb">作品 02 / 02 · MIRROR 1212B</span>
+  <span class="crumb">作品 02 / 02 · MIRROR 1212D</span>
 </nav>
 
 <!-- ──────────── 页首 ──────────── -->
 <header class="head">
   <div class="kicker">WORK 02 · 交互装置 / 复古视觉 / 信任叙事</div>
-  <h1>今晚的玻璃与复古</h1>
+  <h1>今晚玻璃还在，但信任碎了</h1>
   <div class="en">TONIGHT THE GLASS RETRO · 今晚玻璃还在，但信任碎了</div>
   <p class="lead">
     一间夜里的展厅，四个人，一块 5.4 厘米的玻璃。玻璃透明、易碎、却始终声称完整——
@@ -114,7 +114,7 @@ footer a{color:var(--gold);text-decoration:none}
     </div>
     <div class="embed-frame">
       <iframe src="https://lee-yu-lo.github.io/tonight-the-glass-retro/"
-              title="今晚的玻璃与复古 · 在线作品" loading="lazy"
+              title="今晚玻璃还在，但信任碎了 · 在线作品" loading="lazy"
               allow="fullscreen"></iframe>
     </div>
   </div>
@@ -130,18 +130,16 @@ footer a{color:var(--gold);text-decoration:none}
   <div class="mod-head"><span class="mod-no">02</span><h2>设计过程</h2><span>DESIGN PROCESS</span></div>
 
   <div class="sub-block">
-    <h3>用户洞察</h3>
+    <h3>一、设计起源与用户洞察</h3>
     <p>
-      在人人在线、事事可见的界面时代，信任反而更难确认：聊天框的"对方正在输入"、朋友圈的精选人生、
-      视频通话里的完美滤镜——透明无处不在，可信无处安放。访谈中一句原话成为本作的题眼：
-      「玻璃那么透明，你怎么知道它没有裂过？」洞察在于：<b>信任不可见，所以需要一件可触摸、可测量、
-      会碎裂的物质身体。</b>玻璃恰好同时满足"透明"与"易碎"——它声称完整，却随时可能背叛你的目测。
+      希望能达到实体展厅舞美设计方案。但原方案依靠图纸呈现展厅动线、灯光相位与多房间空间关系，但仅能静态观看，观众无法走入空间、自主触发对话，落地需要场地、灯光与人员值守，展期结束便彻底失效。我观察到核心痛点：方案最有价值的是“身处展厅、对面有人沉默回避”的沉浸式处境，但静态载体无法让参与者获得主动抉择体验。因此确立方向：将实体展厅转译为网页交互叙事，保留空间、光影、多角色对话的核心设定，让参与者以调查者身份自主穿梭房间、选择光影提问方式，自主判定信任归属，实现无需下载、扫码即可体验的线上叙事。
     </p>
   </div>
 
   <div class="sub-block">
-    <h3>草图 · 展厅站位与信任状态机</h3>
-    <p>装置空间草图（数字化重绘）：暗室中央悬浮 5.4cm 玻璃，四位观众分立四角，各自与玻璃构成不同的视线与触碰关系。</p>
+    <h3>二、方案迭代与交互逻辑设计</h3>
+    <p>初始构想直接复刻实体展厅空间结构，搭建六个主房间+一条隐藏走廊。交互规则围绕光影机制展开：暖光获取角色真情、冷光获取客观事实、熄灯触发角色压抑独白；移动位置决定可解锁的对话片段，静止等待会触发额外沉默叙事。早期尝试直接绘制角色立绘，成品风格偏向二次元抽卡小说，和作品复古、严肃的叙事基调不匹配。同时我自身建模能力有限，难以独立完成舞美级别场景与精细人像绘制，于是调整视觉方案：收集非商用官方动画分镜素材，作为AI生成画面的参考底稿，统一整体视觉风格，规避风格割裂问题。</p>
+    <p>技术层面兼顾手机微信端体验（理想技术同步的状况）：优先适配竖屏操作，以手指拖动作为主要交互方式，补充陀螺仪交互作为辅助；为平衡视差、旋转换来的空间沉浸感与设备性能压力，设置六级性能降级方案，并增加“减弱动效”开关，保障低配置设备流畅运行。</p>
     <div class="figure">
       <svg viewBox="0 0 760 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="暗室站位俯视草图">
         <!-- 暗室边界 -->
@@ -178,14 +176,15 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 
   <div class="sub-block">
-    <h3>交互逻辑</h3>
+    <h3>三、信息真实性调试难点（核心工作量）</h3>
     <p>
-      玻璃的"情绪"由三类输入共同驱动：<b>触碰</b>（接触面积与压力 → 裂纹生长速率）、
-      <b>呼吸</b>（气流传感 → 玻璃表面雾化与光晕呼吸）、<b>视线</b>（注视时长 → 玻璃回望式增亮）。
-      三类输入不直接绘制效果，而是写入六个舞台状态量，由统一的插值层换算为视觉输出——
-      这是作品最重要的工程纪律：<b>状态量只允许驱动 opacity 与 transform</b>，
-      永远不直接驱动 filter / background-image / box-shadow，从而保证任何情绪曲线都不会引发重绘风暴。
+      叙事融合真实历史事件、媒体报道、绘画作品，最大难点是区分史实还原与艺术改编边界。创作中需要逐一核实不同画家画作信息、梳理多方媒体报道的差异化叙事，严格区分史实内容与虚构创作：所有可考据史实、真实新闻事件明确标注来源；展厅相关虚构情节、人物对话属于艺术发挥。同时严格把控素材时代适配性，避免跨时代元素混入叙事，持续修正材料选择出现的时代错位问题，保证虚构叙事建立在真实历史语境之上。
     </p>
+  </div>
+
+  <div class="sub-block">
+    <h3>四、视觉审美迭代过程</h3>
+    <p>最初自主绘制角色立绘，风格偏向二次元抽卡游戏，和作品沉静、悬疑的文游定位冲突。受限于个人美术水平，暂无法完成高精度人像与复杂舞美场景搭建，因此调整视觉策略：筛选非商用动画分镜素材输入AI进行画面生成，统一画面色调、构图风格，贴合复古展厅氛围。同时持续调整光影色彩体系，让暖光、冷光、熄灯三种光影状态拥有清晰视觉区分，依靠画面氛围强化叙事情绪，解决早期视觉风格与叙事调性割裂的问题。</p>
     <div class="figure">
       <svg viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六维插值管线图">
         <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#96825e"/></marker></defs>
@@ -205,11 +204,6 @@ footer a{color:var(--gold);text-decoration:none}
       </svg>
     </div>
     <div class="figcap">图 2 · 六维插值管线草图：所有情绪输入经统一状态量转换，保证渲染性能恒定</div>
-  </div>
-
-  <div class="sub-block">
-    <h3>关键参数与调试记录</h3>
-    <p>核心设计令牌与真实调试日志（节选）：</p>
     <div class="log">
 <span class="d">// ── VFX-01 六维插值层（特效方案 §2.1）──</span><br>
 --stage-dim:<span class="g">0</span>    <span class="d">/* ① 光 · 压暗      → #st-dim   opacity */</span><br>
@@ -227,20 +221,21 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 </section>
 
-<!-- ══════════ 模块 3 · 200字总结 ══════════ -->
+<!-- ══════════ 模块 3 · 作品总结 ══════════ -->
 <section class="module reveal" id="summary">
-  <div class="mod-head"><span class="mod-no">03</span><h2>200字总结</h2><span>SUMMARY · 200 WORDS</span></div>
+  <div class="mod-head"><span class="mod-no">03</span><h2>作品总结</h2><span>SUMMARY</span></div>
   <div class="summary">
-    <p>一间夜里的展厅，四个人，一块5.4厘米的玻璃。本作以"玻璃"为信任的物质隐喻：透明、易碎、却始终声称完整。观众在暗室中走近装置，每一次触碰、呼吸与注视都会实时改变玻璃表面的裂纹与光晕——六维插值层（压暗、蒙纱、浮尘、颗粒、色相）只驱动透明度与位移，如纪律严明的舞台灯光，让"碎裂"成为可被测量的情绪事件。复古的暖金色调与冷蓝反光彼此对峙，暗示怀旧并非退路，而是一面照见当下信任危机的旧镜子。当玻璃还在，信任已碎——作品邀请每位观众做一次关于信任的现场调查。</p>
-    <div class="count">全文约 205 字 · 含标点</div>
+    <p>信息真实性：核实画作（不同画家的作品）真实性、尊重历史史实、不同的媒体报道的新闻叙事、艺术创作改编的边界-哪些必须尊重还原性，哪些是可发挥的地方总是容易出错，尤其是在材料的选择上要符合该时代的要求。AI直接生成的信息和自媒体博主讲述的也有很多也需要反复核对，出于兴趣可以通过便捷的方式汲取知识，但专业创作还是需要再下功夫核对史料数据的准确性，避免叙事逻辑太过主观。</p>
+    <p>视觉传达审美：我在这个题材最后也是用了网上的“官方”动画，因为一开始的立绘做得像纯抽卡的小说，但我想展现的是文游，我的建模能力还在成人美术班学水果静物这一块没进入人像、石膏那个水平，所以在角色五官修改细节和舞美级别的场景搭建就先借用了其他分镜（非商用）喂给AI。</p>
+    <div class="count">全文 313 字 · 含标点</div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <span>作品 02 · 今晚的玻璃与复古 · Tonight the Glass Retro</span>
-  <span><a href="../works/seven-sins.html">上一件作品：一场通往七宗罪的数字苦修 →</a></span>
+  <span>作品 02 · 今晚玻璃还在，但信任碎了 · Tonight the Glass Retro</span>
+  <span><a href="../works/seven-sins.html">上一件作品：没有第十五站 →</a></span>
 </footer>
 
 <script>
