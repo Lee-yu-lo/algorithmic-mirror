@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一场通往七宗罪的数字苦修 · 作品档案</title>
+<meta name="description" content="NO·XV —— 用AI生成影像与VJ管线探讨算法时代的七宗罪。作品成品 / 设计过程 / 200字总结。">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0c0906;--bg2:#120d08;
+  --ink:#e7e2d7;--ink2:#a6a094;--dim:#6d695f;
+  --gold:#c9a25e;--gold2:#8a7140;--blood:#8e3c33;--earth:#5e2822;
+  --line:rgba(201,162,94,.18);
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;overflow-x:hidden}
+::selection{background:var(--blood);color:#fff}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(18px,5vw,56px);background:rgba(12,9,6,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .back{color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.2em}
+nav .back:hover{color:var(--ink)}
+nav .crumb{color:var(--dim);font-size:11px;letter-spacing:.3em}
+
+.head{position:relative;z-index:1;padding:90px clamp(18px,7vw,100px) 60px}
+.head .kicker{font-size:11px;letter-spacing:.44em;color:var(--blood);margin-bottom:16px}
+.head h1{font-family:var(--serif);font-size:clamp(30px,5vw,58px);letter-spacing:.06em;font-weight:700;line-height:1.25}
+.head .en{margin-top:14px;font-size:12px;letter-spacing:.34em;color:var(--dim)}
+.head .lead{margin-top:26px;max-width:640px;color:var(--ink2);font-size:15px;border-left:2px solid var(--blood);padding-left:20px}
+.head .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:12px;color:var(--dim);letter-spacing:.14em}
+.head .meta b{color:var(--ink2);font-weight:500}
+
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 clamp(18px,5vw,56px) 100px}
+
+/* ── 模块标题 ── */
+.module{margin-top:88px}
+.mod-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:34px}
+.mod-no{font-family:Georgia,serif;font-size:40px;color:transparent;-webkit-text-stroke:1px rgba(201,162,94,.5);line-height:1}
+.mod-head h2{font-family:var(--serif);font-size:24px;letter-spacing:.1em;font-weight:600}
+.mod-head span{margin-left:auto;font-size:10px;letter-spacing:.3em;color:var(--dim)}
+
+/* ── 模块1 成品 iframe ── */
+.embed-wrap{position:relative;border:1px solid var(--line);background:#050403}
+.embed-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:11px;color:var(--dim);letter-spacing:.15em}
+.embed-bar a{color:var(--gold);text-decoration:none;letter-spacing:.15em}
+.embed-bar a:hover{color:var(--ink)}
+.embed-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:420px}
+.embed-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed-note{margin-top:14px;font-size:13px;color:var(--ink2)}
+.embed-note b{color:var(--gold);font-weight:500}
+.embed-tip{margin-top:8px;font-size:12px;color:var(--dim)}
+
+/* ── 模块2 设计过程 ── */
+.sub-block{margin-top:38px}
+.sub-block h3{font-family:var(--serif);font-size:17px;letter-spacing:.12em;color:var(--gold);margin-bottom:12px;font-weight:600}
+.sub-block h3::before{content:"◆";font-size:9px;margin-right:10px;vertical-align:2px;color:var(--blood)}
+.sub-block p{color:var(--ink2);font-size:14.5px;max-width:780px}
+.figure{margin-top:20px;border:1px solid var(--line);background:var(--bg2);padding:22px;overflow-x:auto}
+.figure svg{min-width:560px;width:100%;display:block}
+.figcap{margin-top:12px;font-size:11px;color:var(--dim);letter-spacing:.12em}
+.log{margin-top:16px;border:1px solid var(--line);background:#080604;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:2;padding:18px 20px;color:var(--ink2);overflow-x:auto}
+.log .t{color:var(--blood)}
+.log .g{color:var(--gold)}
+.log .d{color:var(--dim)}
+
+/* ── 模块3 200字总结 ── */
+.summary{border:1px solid var(--line);background:var(--bg2);padding:34px 36px;position:relative}
+.summary::before{content:"”";position:absolute;top:-8px;right:20px;font-family:Georgia,serif;font-size:96px;color:rgba(201,162,94,.14);line-height:1}
+.summary p{font-family:var(--serif);font-size:15.5px;line-height:2.15;color:var(--ink);letter-spacing:.03em;text-align:justify}
+.summary .count{margin-top:18px;font-size:11px;color:var(--dim);letter-spacing:.2em;text-align:right}
+
+footer{border-top:1px solid var(--line);padding:36px clamp(18px,5vw,56px);display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;font-size:12px;color:var(--dim);letter-spacing:.12em;position:relative;z-index:1}
+footer a{color:var(--gold);text-decoration:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="back" href="../index.html">← 返回 · 算法时代的人类镜像</a>
+  <span class="crumb">作品 01 / 02 · MIRROR 1212</span>
+</nav>
+
+<!-- ──────────── 页首 ──────────── -->
+<header class="head">
+  <div class="kicker">WORK 01 · AI影像 / VJ管线 / 数字展览</div>
+  <h1>一场通往七宗罪的数字苦修</h1>
+  <div class="en">NO·XV — A DIGITAL VIA DOLOROSA OF THE SEVEN SINS · 没有第十五站</div>
+  <p class="lead">
+    传统苦路有十四站，第十四站是埋葬——之后宗教叙事承诺复活。但这里没有第十五站：
+    走完这条数字苦修之路，救赎不会降临，七宗罪才刚刚开始。作品以AI生成影像与实时VJ管线，
+    将算法时代的七种症候锻造成一场没有出口的朝圣。
+  </p>
+  <div class="meta">
+    <span>媒介 <b>AI生成影像 / 实时VJ管线 / 网页叙事</b></span>
+    <span>结构 <b>苦路十四站 · 无第十五站</b></span>
+    <span>关键词 <b>算法批判 / 宗教格式 / 注意力机制</b></span>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ 模块 1 · 作品成品 ══════════ -->
+<section class="module reveal" id="work">
+  <div class="mod-head"><span class="mod-no">01</span><h2>作品成品 · 在线浏览</h2><span>FINISHED WORK</span></div>
+
+  <div class="embed-wrap">
+    <div class="embed-bar">
+      <span>LIVE · lee-yu-lo.github.io/ai-seven-sins-optimized</span>
+      <a href="https://lee-yu-lo.github.io/ai-seven-sins-optimized/" target="_blank" rel="noopener">全屏打开 ↗</a>
+    </div>
+    <div class="embed-frame">
+      <iframe src="https://lee-yu-lo.github.io/ai-seven-sins-optimized/"
+              title="一场通往七宗罪的数字苦修 · 在线作品" loading="lazy"
+              allow="fullscreen"></iframe>
+    </div>
+  </div>
+  <p class="embed-note">
+    上方为作品的<b>完整在线版本</b>，可直接在框内浏览：作品信息 → 宣言 → 研究框架 → 七罪 → 符号 → 展览方案。
+    滚动即"步行"，逐站推进苦路十四站。若嵌入框受浏览器策略限制，请点击右上角<b>「全屏打开」</b>在新窗口体验。
+  </p>
+  <p class="embed-tip">※ 影像部分由 AI 生成（虚构叙事影像，不指涉真实个人）；研究档案与交互页面为本作品原生网页。</p>
+</section>
+
+<!-- ══════════ 模块 2 · 设计过程 ══════════ -->
+<section class="module reveal" id="process">
+  <div class="mod-head"><span class="mod-no">02</span><h2>设计过程</h2><span>DESIGN PROCESS</span></div>
+
+  <div class="sub-block">
+    <h3>用户洞察</h3>
+    <p>
+      目标观众是"明知在浪费时间却停不下来"的重度信息流用户。访谈中反复出现的自述是：
+      「刷到凌晨两点，越刷越空虚，但手指停不下来。」——这正是七宗罪在算法时代的形态：
+      暴食变成无限下滑的信息流，嫉妒变成朋友圈的比较，怠惰变成算法替你做的一切决定。
+      然而直接说教无人愿听。洞察在于：<b>用户熟悉"苦修"这一文化仪式的格式——背负、行走、忏悔；
+      却从未用它审视过自己每天的"刷"。</b>把"刷"重新格式化为"朝圣"，批判就获得了可以被身体感受的重量。
+    </p>
+  </div>
+
+  <div class="sub-block">
+    <h3>草图 · 苦路路线图</h3>
+    <p>早期手绘概念稿的数字化重绘：十四站沿一条向下盘旋的路径排布，第十四站（埋葬）之后路径并未闭合，而是坠入一片无编号的黑暗——那里本该有第十五站。</p>
+    <div class="figure">
+      <svg viewBox="0 0 760 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="苦路十四站路线草图">
+        <!-- 盘旋向下路径 -->
+        <path d="M40 40 C 220 40, 220 100, 400 100 S 660 130, 620 170 S 260 170, 300 210 S 560 230, 540 260"
+              stroke="#c9a25e" stroke-opacity=".4" stroke-width="1.4" stroke-dasharray="6 7"/>
+        <!-- 站点节点 I–VII -->
+        <g font-size="10" fill="#a6a094">
+          <circle cx="40" cy="40" r="9" stroke="#8e3c33" fill="#120d08"/><text x="30" y="24">I 暴食</text>
+          <circle cx="185" cy="72" r="9" stroke="#8e3c33" fill="#120d08"/><text x="172" y="57">II 色欲</text>
+          <circle cx="400" cy="100" r="9" stroke="#8e3c33" fill="#120d08"/><text x="388" y="85">III 贪婪</text>
+          <circle cx="600" cy="128" r="9" stroke="#8e3c33" fill="#120d08"/><text x="588" y="113">IV 懒惰</text>
+          <circle cx="452" cy="180" r="9" stroke="#8e3c33" fill="#120d08"/><text x="440" y="203">V 忧郁</text>
+          <circle cx="302" cy="212" r="9" stroke="#8e3c33" fill="#120d08"/><text x="252" y="238">VI 嫉妒</text>
+          <circle cx="540" cy="260" r="9" stroke="#8e3c33" fill="#120d08"/><text x="556" y="284">VII 傲慢</text>
+        </g>
+        <!-- 后半程压缩表示 -->
+        <g font-size="10" fill="#6d695f">
+          <circle cx="112" cy="52" r="5" fill="#5e2822"/><text x="100" y="38">VIII</text>
+          <circle cx="262" cy="88" r="5" fill="#5e2822"/><text x="250" y="74">IX</text>
+          <circle cx="502" cy="112" r="5" fill="#5e2822"/><text x="492" y="98">X</text>
+          <circle cx="352" cy="196" r="5" fill="#5e2822"/><text x="342" y="219">XI</text>
+          <circle cx="196" cy="212" r="5" fill="#5e2822"/><text x="180" y="238">XII</text>
+          <circle cx="410" cy="236" r="5" fill="#5e2822"/><text x="400" y="259">XIII</text>
+        </g>
+        <!-- 第十四站：埋葬 -->
+        <rect x="668" y="244" width="64" height="26" stroke="#8e3c33" fill="#1a0d0a"/>
+        <text x="678" y="262" fill="#e7e2d7" font-size="10.5">XIV 埋葬</text>
+        <!-- 虚无：没有第十五站 -->
+        <path d="M706 270 L706 292" stroke="#8e3c33" stroke-opacity=".6" stroke-dasharray="3 4"/>
+        <text x="712" y="293" fill="#8e3c33" font-size="11" letter-spacing="1">? XV —— 不存在</text>
+        <text x="380" y="296" text-anchor="middle" fill="#6d695f" font-size="10" letter-spacing="3">SKETCH · 数字苦修路线：滚动=步行，站点推进，无复活</text>
+      </svg>
+    </div>
+    <div class="figcap">图 1 · 苦路路线草图：十四站沿盘旋路径向下，第十四站后路径坠入未编号的黑暗</div>
+  </div>
+
+  <div class="sub-block">
+    <h3>交互逻辑</h3>
+    <p>
+      网页采用「滚动即朝圣」的单一交互母题：<b>滚动量换算为步行里程</b>，每越过一章阈值即点亮一站，
+      顶部导航按「作品信息 / 宣言 / 研究框架 / 七罪 / 符号 / 展览方案」六区锚点跳转；
+      进入前先经过加载屏仪式（站点名 + 进度条 + 拉丁铭文），完成"入场—负重—抵达"的心理铺垫；
+      自定义光标全程替代系统指针，暗示"这只手不再属于你"。
+    </p>
+    <div class="figure">
+      <svg viewBox="0 0 760 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交互流程图">
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#8a7140"/></marker></defs>
+        <g font-size="12" fill="#e7e2d7" text-anchor="middle">
+          <rect x="20" y="60" width="128" height="56" stroke="#c9a25e" stroke-opacity=".45"/><text x="84" y="92">加载仪式</text>
+          <rect x="196" y="60" width="128" height="56" stroke="#c9a25e" stroke-opacity=".45"/><text x="260" y="86">滚动=步行</text><text x="260" y="104" font-size="10" fill="#6d695f">阈值触发点亮</text>
+          <rect x="372" y="60" width="128" height="56" stroke="#c9a25e" stroke-opacity=".45"/><text x="436" y="86">站点推进</text><text x="436" y="104" font-size="10" fill="#6d695f">锚点导航六区</text>
+          <rect x="548" y="60" width="164" height="56" stroke="#8e3c33" stroke-opacity=".6"/><text x="630" y="86">第十四站之后</text><text x="630" y="104" font-size="10" fill="#8e3c33">无第十五站 · 循环</text>
+        </g>
+        <g stroke="#8a7140" stroke-opacity=".7" marker-end="url(#ar)">
+          <line x1="148" y1="88" x2="192" y2="88"/><line x1="324" y1="88" x2="368" y2="88"/><line x1="500" y1="88" x2="544" y2="88"/>
+          <path d="M630 116 L630 156 L84 156 L84 120" stroke-dasharray="4 4" fill="none"/>
+        </g>
+        <text x="357" y="178" text-anchor="middle" font-size="10.5" fill="#8e3c33" letter-spacing="2">救赎不会降临 —— 回到起点，七宗罪重新开始</text>
+        <text x="380" y="200" text-anchor="middle" fill="#6d695f" font-size="10" letter-spacing="3">SKETCH · 交互流程：仪式入场 → 步行推进 → 无出口循环</text>
+      </svg>
+    </div>
+    <div class="figcap">图 2 · 交互逻辑流程草图：单一母题（滚动=步行）贯穿全程，终态为无出口循环</div>
+  </div>
+
+  <div class="sub-block">
+    <h3>关键参数与调试记录</h3>
+    <p>核心设计令牌与三轮真实调试日志（节选）：</p>
+    <div class="log">
+<span class="d">// ── 设计令牌（style.css 单一源）──</span><br>
+--bg:<span class="g">#0c0906</span>  --earth:<span class="g">#5e2822</span>  --blood:<span class="g">#8E3C33</span>  --sand:<span class="g">#A39B8B</span><br>
+--serif: Cinzel(拉丁铭文) + 思源黑体(正文)   loader-delay: <span class="g">1.2s</span><br><br>
+<span class="d">// ── 调试记录 ──</span><br>
+<span class="t">[fix]</span> 无头浏览器回归测试时 rAF 动画被后台节流，模拟时间失真<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Chrome 追加 <span class="g">--disable-background-timer-throttling</span> 等四项启动参数<br>
+<span class="t">[fix]</span> 测试机器人读 DOM 内联 style.background 得到的是浏览器规范化后的<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="g">rgb(r,g,b)</span>，按 #RRGGBB 匹配误判"动画卡死" → 改为按 rgb 解析<br>
+<span class="t">[fix]</span> 单文件页加 <span class="g">&lt;link rel="icon" href="data:,"&gt;</span>，消除 favicon 404 噪声，<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;使 console 报错检查干净可信<br>
+<span class="t">[ok ]</span> 发布前跑无头逻辑回归 + 真实浏览器点击冒烟，全绿
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 模块 3 · 200字总结 ══════════ -->
+<section class="module reveal" id="summary">
+  <div class="mod-head"><span class="mod-no">03</span><h2>200字总结</h2><span>SUMMARY · 200 WORDS</span></div>
+  <div class="summary">
+    <p>本作以"苦路十四站"的朝圣结构为骨架，将算法时代的七种症候——从信息暴食到数字怠惰——映射为一场没有救赎的数字苦修。传统叙事中第十四站之后是复活，而这里没有第十五站：刷不完的信息流、关不掉的红点、被算法放大的虚荣与嫉妒，恰恰在"埋葬"之后才开始循环。作品采用AI生成影像与实时VJ管线，观众以滚动代替步行，逐站穿行于燔祭般的金红光谱之间，最终抵达一面映出自己的黑镜。技术、艺术与文化在此互为镜面：古老的精神修行格式，被移植为对当代注意力机制的诊断书。</p>
+    <div class="count">全文约 210 字 · 含标点</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>作品 01 · 一场通往七宗罪的数字苦修 · 没有第十五站</span>
+  <span><a href="../works/glass-retro.html">下一件作品：今晚的玻璃与复古 →</a></span>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
