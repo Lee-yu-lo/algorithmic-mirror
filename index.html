@@ -8,17 +8,17 @@
 <link rel="icon" href="data:,">
 <style>
 :root{
-  --bg:#0a0806;
-  --bg2:#100c08;
-  --panel:rgba(34,26,16,.62);
+  --bg:#060504;
+  --bg2:#0d0b08;
+  --panel:rgba(30,25,18,.62);
   --ink:#e7e2d7;
   --ink2:#a6a094;
   --dim:#6d695f;
-  --gold:#c9a25e;
-  --gold2:#8a7140;
-  --blood:#8e3c33;
-  --cold:#8bb2d2;
-  --line:rgba(201,162,94,.20);
+  --gold:#d3c5a9;
+  --gold2:#96825e;
+  --blood:#8a4526;
+  --cold:#a8b8c2;
+  --line:rgba(211,197,169,.20);
   --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",Georgia,serif;
   --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
 }
@@ -63,18 +63,31 @@ nav{
 /* 镜面光晕 */
 .hero::before{
   content:"";position:absolute;right:-12%;top:8%;width:52vw;height:52vw;max-width:760px;max-height:760px;
-  background:radial-gradient(circle at 42% 38%,rgba(201,162,94,.16),rgba(142,60,51,.07) 45%,transparent 68%);
+  background:radial-gradient(circle at 42% 38%,rgba(211,197,169,.16),rgba(138,69,38,.09) 45%,transparent 68%);
   filter:blur(6px);pointer-events:none;
 }
-.hero-ring{
-  position:absolute;right:2%;top:12%;width:min(44vw,560px);height:min(44vw,560px);
-  border:1px solid var(--line);border-radius:50%;pointer-events:none;
+.hero-mirror{
+  position:absolute;right:2%;top:9%;width:min(37vw,460px);pointer-events:none;
+}
+.hero-mirror .disc{
+  position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;
+  border:3px solid rgba(228,226,214,.72);
+  box-shadow:0 0 110px rgba(211,197,169,.16),0 0 34px rgba(211,197,169,.10);
   animation:breath 9s ease-in-out infinite;
 }
-.hero-ring::after{
-  content:"";position:absolute;inset:9%;border:1px solid rgba(201,162,94,.10);border-radius:50%;
+.hero-mirror .disc::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(215deg,rgba(255,255,255,.10),transparent 42%);
 }
-@keyframes breath{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.035);opacity:1}}
+.hero-mirror img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;
+  filter:brightness(1.06);
+}
+.hero-mirror figcaption{
+  margin-top:16px;text-align:center;
+  font-size:11px;letter-spacing:.3em;color:var(--dim);
+}
+@keyframes breath{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.02);opacity:1}}
 .hero-eyebrow{
   font-size:12px;letter-spacing:.5em;color:var(--gold2);margin-bottom:26px;
   display:flex;align-items:center;gap:14px;
@@ -118,21 +131,29 @@ h2{font-family:var(--serif);font-size:clamp(26px,3.6vw,44px);letter-spacing:.08e
 /* ── 作品卡片 ── */
 .cards{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:860px){.cards{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .hero{padding-top:96px}
+  .hero-mirror{position:static;width:min(66vw,320px);margin:0 auto 40px;pointer-events:auto}
+  .hero-mirror figcaption{font-size:10px}
+  nav{padding:14px 20px}
+  .nav-logo em,.stamp{display:none}
+  .nav-right{gap:16px}
+}
 .card{
   position:relative;display:block;text-decoration:none;color:var(--ink);
   background:var(--panel);border:1px solid var(--line);
   padding:38px 34px 34px;overflow:hidden;
   transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s,background .45s;
 }
-.card:hover{transform:translateY(-6px);border-color:rgba(201,162,94,.55);background:rgba(44,33,20,.72)}
+.card:hover{transform:translateY(-6px);border-color:rgba(211,197,169,.55);background:rgba(44,33,20,.72)}
 .card::before{
   content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
-  background:radial-gradient(420px 220px at 80% 0%,rgba(201,162,94,.12),transparent 70%);
+  background:radial-gradient(420px 220px at 80% 0%,rgba(211,197,169,.12),transparent 70%);
 }
 .card:hover::before{opacity:1}
 .card-num{
   font-family:Georgia,serif;font-size:56px;color:transparent;line-height:1;
-  -webkit-text-stroke:1px rgba(201,162,94,.4);
+  -webkit-text-stroke:1px rgba(211,197,169,.4);
 }
 .card-tag{margin-top:20px;font-size:11px;letter-spacing:.34em;color:var(--gold2)}
 .card h3{font-family:var(--serif);font-size:24px;margin-top:10px;letter-spacing:.05em;font-weight:600}
@@ -163,7 +184,7 @@ footer a{color:var(--gold);text-decoration:none}
 <body>
 
 <nav>
-  <div class="nav-logo">镜 像 EM<em>MIRROR · 1212</em></div>
+  <div class="nav-logo">镜 像 EM<em>MIRROR · 1212B</em></div>
   <div class="nav-right">
     <a href="#works">作品</a>
     <a href="#bridge">主题</a>
@@ -173,7 +194,10 @@ footer a{color:var(--gold);text-decoration:none}
 
 <!-- ──────────── HERO ──────────── -->
 <header class="hero">
-  <div class="hero-ring"></div>
+  <figure class="hero-mirror">
+    <div class="disc"><img src="assets/mirror-apple.jpg" alt="展览主视觉：镜前的苹果——镜中完好，现实中已被咬过"></div>
+    <figcaption>主视觉 · 完好的苹果，只存在于镜中</figcaption>
+  </figure>
   <div class="hero-eyebrow">技术 × 艺术 × 文化 · 课程在线作品集</div>
   <h1>算法时代的<br><span class="thin">人类镜像</span></h1>
   <div class="hero-en">HUMAN MIRRORS IN THE ALGORITHMIC AGE</div>
@@ -199,29 +223,31 @@ footer a{color:var(--gold);text-decoration:none}
     <em>算法之镜</em>：推荐系统如何把人的弱点铸成增长指标；<em>《今晚的玻璃与复古》</em>面向
     <em>人心之镜</em>：在人人透明可见的界面时代，信任为何反而更易碎裂。
     前者向内审判，后者向外触摸——合起来，是同一个"人"在算法时代的正反面。
+    正如主视觉里的那颗苹果：<em>镜中的它完好如初，现实里的它已被咬过</em>——
+    算法替我们保存的那个"我"，永远比现实更完整。
   </p>
   <div class="bridge-diagram reveal">
     <svg viewBox="0 0 900 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两件作品的主题关联图">
       <!-- 中央镜面 -->
-      <ellipse cx="450" cy="95" rx="34" ry="80" stroke="#c9a25e" stroke-opacity=".55" stroke-width="1.4"/>
-      <ellipse cx="450" cy="95" rx="22" ry="64" stroke="#c9a25e" stroke-opacity=".22"/>
-      <line x1="450" y1="18" x2="450" y2="172" stroke="#c9a25e" stroke-opacity=".35" stroke-dasharray="3 6"/>
-      <text x="450" y="10" text-anchor="middle" fill="#8a7140" font-size="10" letter-spacing="3">MIRROR</text>
+      <ellipse cx="450" cy="95" rx="34" ry="80" stroke="#d3c5a9" stroke-opacity=".55" stroke-width="1.4"/>
+      <ellipse cx="450" cy="95" rx="22" ry="64" stroke="#d3c5a9" stroke-opacity=".22"/>
+      <line x1="450" y1="18" x2="450" y2="172" stroke="#d3c5a9" stroke-opacity=".35" stroke-dasharray="3 6"/>
+      <text x="450" y="10" text-anchor="middle" fill="#96825e" font-size="10" letter-spacing="3">MIRROR</text>
       <!-- 左：七宗罪 -->
-      <rect x="40" y="52" width="300" height="86" stroke="#8e3c33" stroke-opacity=".7"/>
-      <rect x="40" y="52" width="300" height="86" fill="#8e3c33" fill-opacity=".06"/>
+      <rect x="40" y="52" width="300" height="86" stroke="#8a4526" stroke-opacity=".7"/>
+      <rect x="40" y="52" width="300" height="86" fill="#8a4526" fill-opacity=".06"/>
       <text x="60" y="82" fill="#e7e2d7" font-size="15" letter-spacing="2">作品一 · 数字苦修</text>
       <text x="60" y="106" fill="#a6a094" font-size="11.5">算法之镜 · 向内审判</text>
       <text x="60" y="126" fill="#6d695f" font-size="10.5" letter-spacing="1">AI影像 / VJ管线 / 宗教叙事格式</text>
       <!-- 右：玻璃 -->
-      <rect x="560" y="52" width="300" height="86" stroke="#8bb2d2" stroke-opacity=".65"/>
-      <rect x="560" y="52" width="300" height="86" fill="#8bb2d2" fill-opacity=".05"/>
+      <rect x="560" y="52" width="300" height="86" stroke="#a8b8c2" stroke-opacity=".65"/>
+      <rect x="560" y="52" width="300" height="86" fill="#a8b8c2" fill-opacity=".05"/>
       <text x="580" y="82" fill="#e7e2d7" font-size="15" letter-spacing="2">作品二 · 玻璃与复古</text>
       <text x="580" y="106" fill="#a6a094" font-size="11.5">人心之镜 · 向外触摸</text>
       <text x="580" y="126" fill="#6d695f" font-size="10.5" letter-spacing="1">交互装置 / 复古视觉 / 信任测量</text>
       <!-- 连接 -->
-      <path d="M340 95 L416 95" stroke="#c9a25e" stroke-opacity=".5" stroke-dasharray="2 5"/>
-      <path d="M484 95 L560 95" stroke="#c9a25e" stroke-opacity=".5" stroke-dasharray="2 5"/>
+      <path d="M340 95 L416 95" stroke="#d3c5a9" stroke-opacity=".5" stroke-dasharray="2 5"/>
+      <path d="M484 95 L560 95" stroke="#d3c5a9" stroke-opacity=".5" stroke-dasharray="2 5"/>
       <text x="450" y="182" text-anchor="middle" fill="#6d695f" font-size="10" letter-spacing="4">同一个追问：算法时代，人如何确认自己</text>
     </svg>
   </div>
